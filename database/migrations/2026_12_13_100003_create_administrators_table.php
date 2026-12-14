@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+// Merise entity: ADMINISTRATOR (sub-type of USER)
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create("administrators", function (Blueprint $table) {
+            // The primary key is also the foreign key to the super-type "users"
+            $table->foreignId("user_id")->primary()->constrained("users")->cascadeOnDelete();
+            $table->string("access_level", 20)->default("standard");
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists("administrators");
+    }
+};

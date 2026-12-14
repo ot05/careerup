@@ -1,0 +1,616 @@
+/* Styles that belong to one page (one block per page in src/pages). */
+
+/* =========================================================
+   Home: dark hero, floating search card, results
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-8) 0 120px;
+  color: #d7d5f2;
+  background:
+    radial-gradient(600px 300px at 85% 10%, rgba(84, 68, 245, 0.55), transparent 70%),
+    radial-gradient(500px 260px at 10% 100%, rgba(255, 197, 61, 0.18), transparent 70%),
+    var(--color-ink);
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hero__title {
+  max-width: 760px;
+  color: #ffffff;
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero__highlight {
+  color: var(--color-accent);
+}
+
+.hero__subtitle {
+  max-width: 620px;
+  font-size: 1.1rem;
+}
+
+/* Focus outline in the accent color, visible on the dark background */
+.hero :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* The search card overlaps the bottom of the hero */
+.search-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-3);
+  margin-top: -84px;
+  padding: var(--space-4);
+  background: var(--color-card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 900px) {
+  .search-card {
+    grid-template-columns: 1.4fr 1fr 0.9fr auto;
+    align-items: end;
+    padding: var(--space-5);
+  }
+}
+
+.search-card__button {
+  min-height: 46px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-4);
+}
+
+.chip {
+  min-height: 40px;
+  padding: 6px 18px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-card);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.chip:hover {
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary);
+}
+
+.chip--active,
+.chip--active:hover {
+  color: #ffffff;
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.results {
+  padding-bottom: var(--space-8);
+}
+
+.results__count {
+  margin-bottom: var(--space-4);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.results__count strong {
+  color: var(--color-ink);
+}
+
+.results__layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.results__list {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+/* The detail column only exists on desktop; on mobile a card opens the offer page */
+.results__detail {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .results__layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+
+  .results__detail {
+    display: block;
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-4));
+  }
+}
+
+.offer-preview {
+  max-height: calc(100vh - var(--navbar-height) - 32px);
+  overflow-y: auto;
+}
+
+.offer-preview__header {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.offer-preview__title {
+  margin-bottom: 2px;
+  font-size: 1.35rem;
+}
+
+.offer-preview__company {
+  margin: 0;
+  font-weight: 500;
+}
+
+.offer-preview__section {
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.offer-preview__section h3 {
+  font-size: 1rem;
+}
+
+.text-block {
+  white-space: pre-line;
+}
+
+/* List of facts (label / value) used in the preview and the offer page */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.facts__item {
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius-input);
+}
+
+.facts__label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.facts__value {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* =========================================================
+   Offer detail
+   ========================================================= */
+.offer-detail__layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 960px) {
+  .offer-detail__layout {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    align-items: start;
+  }
+
+  .offer-detail__side {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-4));
+  }
+}
+
+.offer-detail__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.offer-detail__title {
+  margin-bottom: 4px;
+}
+
+.offer-detail__company {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.offer-detail__section {
+  padding-top: var(--space-5);
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.apply-box {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.apply-box__title {
+  margin: 0;
+}
+
+.apply-box__text {
+  margin: 0;
+}
+
+.apply-box__applied {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-soft);
+  border-radius: var(--radius-input);
+}
+
+/* =========================================================
+   Login and register
+   ========================================================= */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-7) var(--space-4) var(--space-8);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-6) var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .auth-card {
+    padding: var(--space-6);
+  }
+}
+
+.auth-card--wide {
+  max-width: 620px;
+}
+
+.auth-card__title {
+  margin-bottom: 4px;
+}
+
+.auth-card__subtitle {
+  margin-bottom: var(--space-5);
+  color: var(--color-muted);
+}
+
+.auth-card__footer {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+}
+
+/* Two big radio cards: "I'm looking for a job" / "I'm hiring" */
+.role-choice {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+@media (min-width: 480px) {
+  .role-choice {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.role-choice__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+}
+
+.role-choice__option {
+  position: relative;
+  display: block;
+  padding: var(--space-4);
+  background: var(--color-card);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-input);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.role-choice__option:hover {
+  border-color: var(--color-primary);
+}
+
+/* The real radio input is hidden but still focusable and read by screen readers */
+.role-choice__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.role-choice__option:has(.role-choice__input:checked) {
+  background: var(--color-soft);
+  border-color: var(--color-primary);
+}
+
+.role-choice__option:has(.role-choice__input:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.role-choice__title {
+  display: block;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.role-choice__text {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   Dashboards
+   ========================================================= */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.page-header__eyebrow {
+  margin-bottom: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.page-header__title {
+  margin-bottom: 4px;
+}
+
+.page-header__text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.stat-card {
+  padding: var(--space-5);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card__value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.stat-card__label {
+  margin: 4px 0 0;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+/* Accent bar on the left of each stat card */
+.stat-card--primary { border-left: 4px solid var(--color-primary); }
+.stat-card--accent { border-left: 4px solid var(--color-accent); }
+.stat-card--ink { border-left: 4px solid var(--color-ink); }
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.person__name {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.person__detail {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* List of interviews with a "Join" button */
+.interview-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interview-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.interview-item__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: var(--space-2);
+  color: var(--color-primary-dark);
+  background: var(--color-soft);
+  border-radius: var(--radius-input);
+}
+
+.interview-item__day {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.interview-item__month {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.interview-item__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 220px;
+}
+
+.interview-item__title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.interview-item__meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Grid of favorite offers */
+.favorite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.favorite-grid__item {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Recruiter: publish form and status select */
+.publish-form__extra {
+  padding: var(--space-4);
+  background: var(--color-bg);
+  border-radius: var(--radius-input);
+}
+
+.publish-form__extra-title {
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+}
+
+.status-select {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* =========================================================
+   Interview room
+   ========================================================= */
+.interview-room__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.interview-room__frame {
+  overflow: hidden;
+  background: var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
+
+.interview-room__iframe {
+  display: block;
+  width: 100%;
+  height: min(72vh, 720px);
+  min-height: 420px;
+  border: 0;
+}
+
+.interview-room__tip {
+  margin-top: var(--space-3);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   Not found
+   ========================================================= */
+.not-found {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.not-found__code {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 3rem + 6vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-primary);
+}

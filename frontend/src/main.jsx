@@ -1,0 +1,22 @@
+// Entry point: loads the styles and renders the app inside the router and the auth provider.
+
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App";
+import { AuthProvider } from "./context/AuthContext";
+
+import "./styles/variables.css";
+import "./styles/base.css";
+import "./styles/components.css";
+import "./styles/pages.css";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>
+);
