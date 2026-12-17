@@ -6,7 +6,7 @@ CareerUp is an internship and job platform, inspired by Indeed, with video inter
 - **Recruiters** publish offers for their company, review applications and schedule interviews.
 - **Administrators** validate companies before they can publish offers.
 
-This is a university project for an information-system design course (Merise 2).
+
 
 ## Main features
 
