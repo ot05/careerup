@@ -15,10 +15,29 @@ export const STATUS_LABELS = {
   scheduled: "Scheduled",
   validated: "Validated",
   pending: "Pending validation",
+  processed: "Processed",
 };
 
 // The statuses a recruiter can give to an application, in order
 export const APPLICATION_STATUSES = ["sent", "viewed", "shortlisted", "interview", "accepted", "rejected"];
+
+// Reasons a candidate can choose when reporting an offer (the same as ReportController::REASONS in Laravel)
+export const REPORT_REASONS = {
+  fake: "Fake offer or scam",
+  misleading: "Misleading information",
+  discriminatory: "Discriminatory content",
+  unavailable: "Offer no longer available",
+  other: "Other reason",
+};
+
+// The API stores a report as "reason" or "reason: details".
+// This returns { reason, details } with the English label of the reason.
+export function splitReportReason(value) {
+  const separatorIndex = value.indexOf(":");
+  const key = separatorIndex === -1 ? value : value.slice(0, separatorIndex);
+  const details = separatorIndex === -1 ? "" : value.slice(separatorIndex + 1).trim();
+  return { reason: REPORT_REASONS[key] || key, details };
+}
 
 // The three sub-types of an offer
 export const TYPE_LABELS = {

@@ -1,4 +1,4 @@
-// API calls for offers, categories and the candidate's favorites.
+// API calls for offers, categories and the candidate's favorites, hidden offers and reports.
 
 import { apiRequest } from "./client";
 
@@ -38,4 +38,27 @@ export function addFavorite(offerId) {
 
 export function removeFavorite(offerId) {
   return apiRequest(`/offers/${offerId}/favorite`, { method: "DELETE" });
+}
+
+// Candidate hidden offers (hiding an offer also removes it from the favorites)
+export function fetchHiddenOffers() {
+  return apiRequest("/my/hidden-offers");
+}
+
+export function hideOffer(offerId) {
+  return apiRequest(`/offers/${offerId}/hide`, { method: "POST" });
+}
+
+export function unhideOffer(offerId) {
+  return apiRequest(`/offers/${offerId}/hide`, { method: "DELETE" });
+}
+
+// Candidate reports: list of { offer_id, reason, state, created_at }
+export function fetchMyReports() {
+  return apiRequest("/my/reports");
+}
+
+// reason: one of the keys of REPORT_REASONS, details: optional text (200 characters max)
+export function reportOffer(offerId, reason, details) {
+  return apiRequest(`/offers/${offerId}/report`, { method: "POST", body: { reason, details } });
 }

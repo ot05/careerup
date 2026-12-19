@@ -33,6 +33,15 @@ class OfferController extends Controller
                 $q->whereNotNull("validated_at");
             });
 
+        // This route is public, so we read the token ourselves (the user may be a guest).
+        // A logged-in candidate does not see the offers they hid.
+        $user = $request->user("sanctum");
+        if ($user && $user->role == "candidate") {
+            $query->whereDoesntHave("hiddenBy", function ($q) use ($user) {
+                $q->where("hidden_offers.candidate_id", $user->id);
+            });
+        }
+
         // Keyword: searched in the title and the description
         if ($request->filled("q")) {
             $keyword = "%" . $request->q . "%";

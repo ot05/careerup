@@ -4,12 +4,15 @@
 // Logged-in requests send the header "Authorization: Bearer <Sanctum token>".
 
 use App\Http\Controllers\Api\AdminCompanyController;
+use App\Http\Controllers\Api\AdminReportController;
 use App\Http\Controllers\Api\ApplicationController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\FavoriteController;
+use App\Http\Controllers\Api\HiddenOfferController;
 use App\Http\Controllers\Api\InterviewController;
 use App\Http\Controllers\Api\OfferController;
+use App\Http\Controllers\Api\ReportController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes (guests are allowed)
@@ -35,6 +38,11 @@ Route::middleware("auth:sanctum")->group(function () {
         Route::get("/my/favorites", [FavoriteController::class, "index"]);
         Route::post("/offers/{offer}/favorite", [FavoriteController::class, "store"]);
         Route::delete("/offers/{offer}/favorite", [FavoriteController::class, "destroy"]);
+        Route::get("/my/hidden-offers", [HiddenOfferController::class, "index"]);
+        Route::post("/offers/{offer}/hide", [HiddenOfferController::class, "store"]);
+        Route::delete("/offers/{offer}/hide", [HiddenOfferController::class, "destroy"]);
+        Route::get("/my/reports", [ReportController::class, "index"]);
+        Route::post("/offers/{offer}/report", [ReportController::class, "store"]);
     });
 
     // Recruiters only
@@ -51,5 +59,8 @@ Route::middleware("auth:sanctum")->group(function () {
     Route::middleware("role:admin")->group(function () {
         Route::get("/admin/companies", [AdminCompanyController::class, "index"]);
         Route::patch("/admin/companies/{company}/validate", [AdminCompanyController::class, "validateCompany"]);
+        Route::get("/admin/reports", [AdminReportController::class, "index"]);
+        Route::patch("/admin/reports/{offer}/{candidateId}", [AdminReportController::class, "process"]);
+        Route::patch("/admin/offers/{offer}/suspend", [AdminReportController::class, "suspendOffer"]);
     });
 });

@@ -1,11 +1,11 @@
 // Candidate dashboard: stat cards, applications table, interviews with a "Join" button,
-// and the saved (favorite) offers.
+// the saved (favorite) offers and the hidden offers.
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchMyApplications } from "../api/applications";
 import { fetchMyInterviews } from "../api/interviews";
-import { fetchFavorites, removeFavorite } from "../api/offers";
+import { fetchFavorites, fetchHiddenOffers, removeFavorite, unhideOffer } from "../api/offers";
 import Alert from "../components/Alert";
 import Loader from "../components/Loader";
 import OfferCard from "../components/OfferCard";
@@ -13,10 +13,10 @@ import StatusBadge from "../components/StatusBadge";
 import { useAuth } from "../context/AuthContext";
 import { dayAndMonth, formatDate, formatTimeSlot } from "../utils/format";
 
-// Loads the three lists of the dashboard at the same time
+// Loads the four lists of the dashboard at the same time
 function loadDashboard() {
-  return Promise.all([fetchMyApplications(), fetchMyInterviews(), fetchFavorites()]).then(
-    ([applications, interviews, favorites]) => ({ applications, interviews, favorites })
+  return Promise.all([fetchMyApplications(), fetchMyInterviews(), fetchFavorites(), fetchHiddenOffers()]).then(
+    ([applications, interviews, favorites, hiddenOffers]) => ({ applications, interviews, favorites, hiddenOffers })
   );
 }
 
@@ -62,6 +62,16 @@ export default function CandidateDashboard() {
       setNotice({ type: "success", text: `"${offer.title}" was removed from your favorites.` });
     } catch (removeError) {
       setNotice({ type: "error", text: removeError.message });
+    }
+  }
+
+  async function handleUnhide(offer) {
+    try {
+      await unhideOffer(offer.id);
+      setData({ ...data, hiddenOffers: data.hiddenOffers.filter((item) => item.id !== offer.id) });
+      setNotice({ type: "success", text: `"${offer.title}" will appear again in your search results.` });
+    } catch (unhideError) {
+      setNotice({ type: "error", text: unhideError.message });
     }
   }
 
@@ -117,6 +127,7 @@ export default function CandidateDashboard() {
           <ApplicationsSection applications={data.applications} />
           <InterviewsSection interviews={data.interviews} />
           <FavoritesSection favorites={data.favorites} onRemove={handleRemoveFavorite} />
+          <HiddenOffersSection hiddenOffers={data.hiddenOffers} onUnhide={handleUnhide} />
         </>
       )}
     </div>
@@ -252,6 +263,42 @@ function FavoritesSection({ favorites, onRemove }) {
                 onClick={() => onRemove(offer)}
               >
                 Remove from favorites
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function HiddenOffersSection({ hiddenOffers, onUnhide }) {
+  return (
+    <section className="section" aria-labelledby="hidden-offers-title">
+      <div className="section__header">
+        <h2 id="hidden-offers-title" className="section__title">
+          Hidden offers
+        </h2>
+      </div>
+
+      {hiddenOffers.length === 0 ? (
+        <div className="state-box state-box--small">
+          <p className="state-box__text">
+            No hidden offer. Use the "Hide this offer" button on an offer to remove it from your search results.
+          </p>
+        </div>
+      ) : (
+        <div className="favorite-grid">
+          {hiddenOffers.map((offer) => (
+            <div key={offer.id} className="favorite-grid__item">
+              <OfferCard offer={offer} />
+              <button
+                type="button"
+                className="btn btn--ghost btn--small"
+                aria-label={`Show ${offer.title} again in your search results`}
+                onClick={() => onUnhide(offer)}
+              >
+                Show again
               </button>
             </div>
           ))}
